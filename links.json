@@ -13,37 +13,43 @@
       "title": "GitHub",
       "subtitle": "Репозитории и код",
       "url": "https://github.com/CWimZy0",
-      "tag": "Код"
+      "tag": "Код",
+      "icon": "github"
     },
     {
       "title": "YouTube",
       "subtitle": "Основной канал",
       "url": "https://www.youtube.com/@CW1mZy",
-      "tag": "Видео"
+      "tag": "Видео",
+      "icon": "youtube"
     },
     {
       "title": "Telegram",
       "subtitle": "Канал",
       "url": "https://t.me/cwstream",
-      "tag": "Связь"
+      "tag": "Связь",
+      "icon": "telegram"
     },
     {
       "title": "Twitch",
       "subtitle": "Стримы",
       "url": "https://www.twitch.tv/cw1mzy_",
-      "tag": "Стрим"
+      "tag": "Стрим",
+      "icon": "twitch"
     },
     {
       "title": "Discord",
       "subtitle": "Сервер",
       "url": "https://discord.com/invite/k6WzG3K3Rp",
-      "tag": "Комьюнити"
+      "tag": "Комьюнити",
+      "icon": "discord"
     },
     {
       "title": "Geometry Dash",
       "subtitle": "Профиль GD",
       "url": "https://gdbrowser.com/u/CW1mZy",
-      "tag": "GD"
+      "tag": "GD",
+      "icon": "gd"
     }
   ]
 }
