@@ -29,9 +29,15 @@
     },
     {
       "title": "Twitch",
-      "subtitle": "",
+      "subtitle": "Стримы",
       "url": "https://www.twitch.tv/cw1mzy_",
-      "tag": ""
+      "tag": "Стрим"
+    },
+    {
+      "title": "Discord",
+      "subtitle": "Сервер",
+      "url": "https://discord.com/invite/k6WzG3K3Rp",
+      "tag": "Комьюнити"
     }
   ]
 }
