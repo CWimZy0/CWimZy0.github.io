@@ -41,9 +41,19 @@
     links: []
   };
 
+  function setFaviconHref(href) {
+    const old = document.getElementById("faviconLink");
+    if (old) old.remove();
+    const link = document.createElement("link");
+    link.id = "faviconLink";
+    link.rel = "icon";
+    link.type = "image/png";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
   function updateRoundFavicon(url) {
-    const fav = document.getElementById("faviconLink");
-    if (!fav || !url) return;
+    if (!url) return;
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
@@ -58,13 +68,13 @@
         ctx.closePath();
         ctx.clip();
         ctx.drawImage(img, 0, 0, size, size);
-        fav.href = canvas.toDataURL("image/png");
+        setFaviconHref(canvas.toDataURL("image/png"));
       } catch {
-        fav.href = url;
+        setFaviconHref(url);
       }
     };
     img.onerror = () => {
-      fav.href = url;
+      setFaviconHref(url);
     };
     img.src = url;
   }
