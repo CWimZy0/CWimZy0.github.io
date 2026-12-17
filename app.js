@@ -21,6 +21,9 @@
   const saveGithubBtn = document.getElementById("saveGithubBtn");
   const adminStatus = document.getElementById("adminStatus");
 
+  let editingIdx = -1;
+  const addSubmitBtn = addLinkForm.querySelector('button[type="submit"]');
+
   let state = {
     name: "CWimZy",
     bio: "",
@@ -98,17 +101,36 @@
         renderPublic();
       };
 
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "icon-btn";
+      editBtn.textContent = "Изменить";
+      editBtn.onclick = () => {
+        editingIdx = idx;
+        document.getElementById("newTitle").value = item.title || "";
+        document.getElementById("newSubtitle").value = item.subtitle || "";
+        document.getElementById("newUrl").value = item.url || "";
+        document.getElementById("newTag").value = item.tag || "";
+        addSubmitBtn.textContent = "Сохранить изменения";
+        document.getElementById("newTitle").focus();
+      };
+
       const delBtn = document.createElement("button");
       delBtn.type = "button";
       delBtn.className = "icon-btn danger";
       delBtn.textContent = "Удалить";
       delBtn.onclick = () => {
+        if (editingIdx === idx) {
+          editingIdx = -1;
+          addLinkForm.reset();
+          addSubmitBtn.textContent = "+ Добавить ссылку";
+        }
         state.links.splice(idx, 1);
         renderAdminLinks();
         renderPublic();
       };
 
-      btns.append(upBtn, delBtn);
+      btns.append(upBtn, editBtn, delBtn);
       row.append(info, btns);
       adminLinksList.appendChild(row);
     });
@@ -163,7 +185,13 @@
     const tag = document.getElementById("newTag").value.trim();
     if (!title || !url) return;
 
-    state.links.push({ title, subtitle, url, tag });
+    if (editingIdx >= 0 && state.links[editingIdx]) {
+      state.links[editingIdx] = { title, subtitle, url, tag };
+      editingIdx = -1;
+      addSubmitBtn.textContent = "+ Добавить ссылку";
+    } else {
+      state.links.push({ title, subtitle, url, tag });
+    }
     addLinkForm.reset();
     renderAdminLinks();
     renderPublic();
