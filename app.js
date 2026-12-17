@@ -21,6 +21,16 @@
   const saveGithubBtn = document.getElementById("saveGithubBtn");
   const adminStatus = document.getElementById("adminStatus");
 
+  const ICONS = {
+    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13C4.5 20.5 12 20.5 12 20.5s7.5 0 9.38-.57a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.9 12l-6.3 3.6Z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42Z"/></svg>',
+    twitch: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.29 2 2 5.71v14.86h5.14V23l2.86-2.43h4.29L22 12.86V2H4.29Zm15.43 10-3.43 3.43h-4.57l-2.57 2.57v-2.57H5.43V4.29h14.29V12Zm-3.43-4.86h-2v5.14h2V7.14Zm-4.86 0h-2v5.14h2V7.14Z"/></svg>',
+    discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.9-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.46 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.9 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.23 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>',
+    gd: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 4h3.5v3.5H7V7Zm6.5 0H17v3.5h-3.5V7ZM6.5 14.5h11V17h-11v-2.5Z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  };
+
   let editingIdx = -1;
   const addSubmitBtn = addLinkForm.querySelector('button[type="submit"]');
 
@@ -49,6 +59,16 @@
       a.target = "_blank";
       a.rel = "noopener noreferrer";
 
+      const left = document.createElement("div");
+      left.className = "link-left";
+
+      if (item.icon && ICONS[item.icon]) {
+        const iconEl = document.createElement("span");
+        iconEl.className = "link-icon";
+        iconEl.innerHTML = ICONS[item.icon];
+        left.appendChild(iconEl);
+      }
+
       const main = document.createElement("div");
       main.className = "link-main";
 
@@ -64,7 +84,8 @@
         main.appendChild(sub);
       }
 
-      a.appendChild(main);
+      left.appendChild(main);
+      a.appendChild(left);
 
       if (item.tag) {
         const tag = document.createElement("span");
@@ -111,6 +132,7 @@
         document.getElementById("newSubtitle").value = item.subtitle || "";
         document.getElementById("newUrl").value = item.url || "";
         document.getElementById("newTag").value = item.tag || "";
+        document.getElementById("newIcon").value = item.icon || "";
         addSubmitBtn.textContent = "Сохранить изменения";
         document.getElementById("newTitle").focus();
       };
@@ -183,14 +205,15 @@
     const subtitle = document.getElementById("newSubtitle").value.trim();
     const url = document.getElementById("newUrl").value.trim();
     const tag = document.getElementById("newTag").value.trim();
+    const icon = document.getElementById("newIcon").value;
     if (!title || !url) return;
 
     if (editingIdx >= 0 && state.links[editingIdx]) {
-      state.links[editingIdx] = { title, subtitle, url, tag };
+      state.links[editingIdx] = { title, subtitle, url, tag, icon };
       editingIdx = -1;
       addSubmitBtn.textContent = "+ Добавить ссылку";
     } else {
-      state.links.push({ title, subtitle, url, tag });
+      state.links.push({ title, subtitle, url, tag, icon });
     }
     addLinkForm.reset();
     renderAdminLinks();
