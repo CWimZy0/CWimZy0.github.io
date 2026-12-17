@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CWimZy — ссылки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="hub">
+    <header class="profile">
+      <img id="profileAvatar" class="avatar" src="" alt="Аватар" />
+      <h1 id="profileName" class="name">CWimZy</h1>
+      <p id="profileBio" class="bio"></p>
+    </header>
+
+    <section id="linksList" class="links" aria-label="Ссылки"></section>
+
+    <footer class="footer">
+      <span>cwimzy0.github.io</span>
+      <button id="adminToggleBtn" class="admin-dot" type="button" title="Редактировать ссылки (Ctrl+Shift+E)" aria-label="Редактировать ссылки">⚙</button>
+    </footer>
+  </main>
+
+  <div id="adminModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Редактор страницы</h2>
+        <button id="adminCloseBtn" class="modal-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="field-group">
+        <label for="tokenInput">GitHub Token (сохраняется только у тебя в браузере)</label>
+        <input id="tokenInput" type="password" placeholder="ghp_... или github_pat_..." autocomplete="off" />
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="nameInput">Имя</label>
+          <input id="nameInput" type="text" placeholder="CWimZy" />
+        </div>
+        <div class="field-group">
+          <label for="avatarInput">URL аватара</label>
+          <input id="avatarInput" type="url" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="bioInput">Описание</label>
+        <input id="bioInput" type="text" placeholder="Короткое био" />
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="links-editor-head">
+        <span>Ссылки</span>
+      </div>
+      <div id="adminLinksList" class="admin-links"></div>
+
+      <form id="addLinkForm" class="add-form">
+        <input id="newTitle" type="text" placeholder="Название (например, Twitch)" required />
+        <input id="newSubtitle" type="text" placeholder="Подпись (необязательно)" />
+        <input id="newUrl" type="url" placeholder="https://..." required />
+        <input id="newTag" type="text" placeholder="Тег (необязательно)" />
+        <button type="submit" class="btn-secondary">+ Добавить ссылку</button>
+      </form>
+
+      <div class="modal-actions">
+        <button id="saveGithubBtn" class="btn-primary" type="button">Сохранить на GitHub</button>
+        <span id="adminStatus" class="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

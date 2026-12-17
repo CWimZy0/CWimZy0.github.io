@@ -1,0 +1,19 @@
+{
+  "name": "CWimZy",
+  "bio": "Проекты, ссылки и всё остальное",
+  "avatar": "https://avatars.githubusercontent.com/u/170000000?v=4",
+  "links": [
+    {
+      "title": "Библиотека Алеф",
+      "subtitle": "Сводный архив Half-Life и Portal",
+      "url": "https://cwimzy0.github.io/hl-portal-lore/",
+      "tag": "Проект"
+    },
+    {
+      "title": "GitHub",
+      "subtitle": "Репозитории и код",
+      "url": "https://github.com/CWimZy0",
+      "tag": "Код"
+    }
+  ]
+}
