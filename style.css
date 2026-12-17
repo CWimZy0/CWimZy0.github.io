@@ -32,12 +32,19 @@ body {
   gap: 28px;
 }
 
+.top-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
 .profile {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
 }
 
 .avatar {
@@ -470,6 +477,18 @@ select:focus {
 @media (max-width: 520px) {
   body {
     padding: 32px 16px 24px;
+  }
+  .top-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .profile {
+    align-items: center;
+    text-align: center;
+  }
+  .featured-card {
+    width: 100%;
+    min-height: 132px;
   }
   .hub {
     gap: 22px;
