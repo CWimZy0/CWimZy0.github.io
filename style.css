@@ -81,6 +81,7 @@ body {
   border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
 }
 
@@ -88,6 +89,11 @@ body {
   transform: translateY(-2px);
   background: var(--surface-hover);
   border-color: var(--border-hover);
+}
+
+.link-card:active {
+  transform: scale(0.985);
+  background: var(--surface-hover);
 }
 
 .link-left {
@@ -394,6 +400,16 @@ select:focus {
 }
 
 @media (max-width: 520px) {
+  body {
+    padding: 32px 16px 24px;
+  }
+  .hub {
+    gap: 22px;
+  }
+  .link-card {
+    padding: 14px 15px;
+    border-radius: 13px;
+  }
   .field-row,
   .add-form {
     grid-template-columns: 1fr;

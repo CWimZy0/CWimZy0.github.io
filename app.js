@@ -47,6 +47,8 @@
     if (state.avatar) {
       profileAvatar.src = state.avatar;
       profileAvatar.style.display = "block";
+      const fav = document.getElementById("faviconLink");
+      if (fav) fav.href = state.avatar;
     } else {
       profileAvatar.style.display = "none";
     }
